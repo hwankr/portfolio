@@ -40,6 +40,7 @@ npm run preview  # 빌드한 결과 보기
 - `src/scripts/sheet.ts` 상세 창과 주소
 - `src/scripts/art/` 상세 맨 위에서 움직이는 그림
 - `src/scripts/loops.ts` 본문의 짧은 영상. 화면에 보일 때만 재생합니다
+- `src/scripts/preload.ts` 인트로 동안 상세의 화면과 짧은 영상을 미리 받아 둡니다
 - `src/styles/base.css` 색(화이트 / 블랙)과 글자
 
 ## 배포

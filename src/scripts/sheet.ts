@@ -3,6 +3,7 @@
 import { mountArt } from './art';
 import { mountLoops } from './loops';
 import { reduced } from './motion';
+import { usePreloaded } from './preload';
 
 export function initSheet() {
   const sheet = document.querySelector<HTMLDialogElement>('[data-sheet]')!;
@@ -23,7 +24,9 @@ export function initSheet() {
   function fill(i: number) {
     stopMedia();
     const t = details[i];
-    body.replaceChildren(t.content.cloneNode(true));
+    const content = t.content.cloneNode(true) as DocumentFragment;
+    usePreloaded(content);
+    body.replaceChildren(content);
     sheet.toggleAttribute('data-short', t.dataset.short !== undefined);
     sheet.setAttribute('aria-label', t.dataset.title!);
     document.title = `${t.dataset.title} | ${homeTitle}`;
