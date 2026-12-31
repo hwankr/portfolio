@@ -23,7 +23,9 @@ const entries = defineCollection({
     issuer: z.enum(['hrdk', 'kdata', 'naver', 'toeic']).optional(),
     icon: z.enum(['scholarship']).optional(),
     /** 상세 맨 위 그림 */
-    art: z.enum(['lecture', 'route', 'mindmap', 'split', 'cems', 'imask']).optional(),
+    art: z.enum(['lecture', 'route', 'split', 'cems', 'imask', 'dive']).optional(),
+    /** 상세 맨 위 그림 아래 설명 */
+    caption: z.string().optional(),
     facts: z.array(row).default([]),
     /** 자리(학부연구생) 안에서 한 프로젝트 */
     project: z.object({ name: z.string(), facts: z.array(row) }).optional(),

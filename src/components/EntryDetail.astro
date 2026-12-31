@@ -11,6 +11,7 @@ const { Content } = await render(entry);
 ---
 <article class:list={['detail', { short: isShort(entry), bare: !d.art && !d.issuer }]}>
   {d.art && <Art name={d.art} />}
+  {d.caption && <p class="art-caption">{d.caption}</p>}
   <div class="detail-body">
     {d.issuer && <span class="detail-logo"><Image src={issuers[d.issuer]} alt="" width={132} height={132} format="png" /></span>}
     <Title class="detail-title">{d.title}</Title>

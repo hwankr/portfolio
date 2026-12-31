@@ -1,6 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import cems from '../assets/shots/cems-map.webp';
+import dive from '../assets/shots/dive-home.webp';
 import imask from '../assets/shots/imask-review.jpg';
 import type { Entry } from '../data/site';
 import LectureScreen from './LectureScreen.astro';
@@ -10,6 +11,7 @@ const { name } = Astro.props;
 const shot =
   name === 'cems' ? { src: cems.src, tag: 'CEMS', frames: 16, cols: 4, w: 1000, h: 447, ms: 6400 }
   : name === 'imask' ? { src: (await getImage({ src: imask, format: 'webp', quality: 88 })).src, tag: 'iMASK', frames: 1, cols: 1, w: 1196, h: 724, ms: 900 }
+  : name === 'dive' ? { src: (await getImage({ src: dive, format: 'webp', quality: 88 })).src, tag: '해양나침반', frames: 1, cols: 1, w: 1216, h: 760, ms: 900 }
   : null;
 ---
 <div class="art" aria-hidden="true">

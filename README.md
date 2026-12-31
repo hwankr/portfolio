@@ -24,9 +24,11 @@ npm run preview  # 빌드한 결과 보기
 | `result`, `period`, `facts` | 상세 맨 위의 결과, 기간, 표 |
 | `project` | 자리(학부연구생 등) 안에서 한 프로젝트 |
 | `info` | 자격증처럼 표 하나로 된 정보 |
-| `issuer`, `icon`, `art` | 발급처 아이콘, 선 아이콘, 상세 맨 위 그림 |
+| `issuer`, `icon`, `art`, `caption` | 발급처 아이콘, 선 아이콘, 상세 맨 위 그림과 그 설명 |
 
 쓸 수 있는 값은 `src/content.config.ts` 에 있고, 잘못 적으면 빌드가 알려 줍니다. 이름, 학교, 이메일, 링크, 구역 이름은 `src/data/site.ts` 에 있습니다.
+
+본문에 화면을 넣을 때 그림은 `src/assets/shots/`, 영상은 `public/media/`(mp4 와 같은 이름의 webp 첫 화면)에 둡니다. `<figure>` 와 `<details>`(접어 두기)를 쓰는 방법은 `cems.md` 를 보면 됩니다.
 
 자격번호와 등록번호는 공개하지 않으려고 넣지 않았습니다.
 
@@ -37,6 +39,7 @@ npm run preview  # 빌드한 결과 보기
 - `src/scripts/intro.ts` 랜딩 인트로. 탭에서 처음 열 때만 나오고, 이름을 누르면 다시 재생됩니다
 - `src/scripts/sheet.ts` 상세 창과 주소
 - `src/scripts/art/` 상세 맨 위에서 움직이는 그림
+- `src/scripts/loops.ts` 본문의 짧은 영상. 화면에 보일 때만 재생합니다
 - `src/styles/base.css` 색(화이트 / 블랙)과 글자
 
 ## 배포

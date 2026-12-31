@@ -1,13 +1,12 @@
 // 상세 맨 위 그림. 열릴 때 한 번 움직이고 끝난 모습으로 멈춘다.
 import { reduced } from '../motion';
 import { lecture } from './lecture';
-import { mindmap } from './mindmap';
 import { route } from './route';
 import { shot, type Shot } from './shot';
 import { split } from './split';
 import { readPalette, Surface } from './surface';
 
-const DRAWN = { route: { draw: route, ms: 3000 }, mindmap: { draw: mindmap, ms: 3400 }, split: { draw: split, ms: 2400 } };
+const DRAWN = { route: { draw: route, ms: 3000 }, split: { draw: split, ms: 2400 } };
 
 /** root 안의 그림을 재생한다. 돌려주는 함수로 멈추고 치운다 */
 export function mountArt(root: ParentNode): () => void {

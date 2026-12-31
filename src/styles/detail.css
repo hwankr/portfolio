@@ -31,6 +31,27 @@
 .prose tbody tr:last-child > * { padding-bottom: 18px; }
 .prose td:first-child, .prose td:last-child { font-weight: 680; }
 
+/* 본문 안의 화면과 접어 둔 내용 */
+.art-caption { padding: 14px 64px 0; font-size: 14px; line-height: 1.5; color: var(--mut); }
+.prose figure { margin-top: 22px; }
+.prose figure > p { max-width: none; margin: 0; line-height: 0; }
+.prose figure img, .prose figure video { display: block; width: 100%; height: auto; border-radius: 14px; background: var(--soft); box-shadow: 0 0 0 1px var(--line); }
+.prose figcaption { margin-top: 10px; font-size: 14px; line-height: 1.55; color: var(--mut); }
+.prose figcaption b { color: var(--fg); font-weight: 680; }
+.figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+.prose details { margin-top: 14px; border-radius: 16px; background: var(--soft); }
+:root[data-theme='black'] .prose details { background: #262a32; }
+.prose summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; border-radius: 16px; font-size: 17px; line-height: 1.45; font-weight: 680; cursor: pointer; list-style: none; }
+.prose summary::-webkit-details-marker { display: none; }
+.prose summary::after { content: ''; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 0; border: solid var(--mut); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.prose details[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.prose details > :not(summary) { margin-left: 20px; margin-right: 20px; }
+.prose details[open] { padding-bottom: 22px; }
+.prose dl + p { margin-top: 20px; }
+.prose details > summary + * { margin-top: 4px; }
+.prose details h3 { font-size: 17px; }
+.compare td:last-child { font-weight: 500; }
+
 /* 짧은 상세: 자격증, 어학, 장학 */
 .short .detail-body { padding-bottom: 56px; }
 .short .prose h2 { margin-top: 36px; font-size: 19px; }
@@ -71,6 +92,10 @@
   .detail dd { margin-bottom: 10px; }
   .project { margin-top: 32px; padding-top: 28px; }
   .art { height: 250px; }
+  .art-caption { padding: 12px 22px 0; }
+  .figure-pair { grid-template-columns: minmax(0, 1fr); }
+  .prose summary { padding: 14px 16px; }
+  .prose details > :not(summary) { margin-left: 16px; margin-right: 16px; }
   .screen { top: calc(50% + 24px); width: calc(100% - 28px); }
   /* 그림도 아이콘도 없으면 제목이 창의 버튼과 겹치지 않게 내린다 */
   .sheet .bare .detail-title { padding-top: 72px; }

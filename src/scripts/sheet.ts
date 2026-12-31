@@ -1,6 +1,7 @@
 // 목록의 줄을 누르면 상세 창이 열리고 주소도 그 항목의 것으로 바뀐다.
 // 뒤로 가기는 창을 닫고, 그 주소로 바로 들어오면 단독 페이지([slug].astro)가 나온다.
 import { mountArt } from './art';
+import { mountLoops } from './loops';
 import { reduced } from './motion';
 
 export function initSheet() {
@@ -11,12 +12,16 @@ export function initSheet() {
   const homeTitle = document.title;
   let current = -1;
   let closing = false;
-  let stopArt = () => {};
+  let stopMedia = () => {};
 
+  function mountMedia() {
+    const stops = [mountArt(body), mountLoops(body)];
+    return () => stops.forEach((stop) => stop());
+  }
   const urlOf = (i: number) => `/${order[i]}/`;
 
   function fill(i: number) {
-    stopArt();
+    stopMedia();
     const t = details[i];
     body.replaceChildren(t.content.cloneNode(true));
     sheet.toggleAttribute('data-short', t.dataset.short !== undefined);
@@ -44,7 +49,7 @@ export function initSheet() {
     fill(i);
     sheet.showModal();
     sheet.scrollTop = 0;
-    stopArt = mountArt(body);
+    stopMedia = mountMedia();
     if (reduced()) return;
     sheet.animate(growFrames() ?? [{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.3,.85,.2,1)' });
     sheet.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, pseudoElement: '::backdrop' });
@@ -54,8 +59,8 @@ export function initSheet() {
     closing = false;
     sheet.close();
     sheet.getAnimations({ subtree: true }).forEach((x) => x.cancel());
-    stopArt();
-    stopArt = () => {};
+    stopMedia();
+    stopMedia = () => {};
     body.replaceChildren();
     document.title = homeTitle;
     current = -1;
@@ -77,7 +82,7 @@ export function initSheet() {
     fill(i);
     history.replaceState({ entry: order[i] }, '', urlOf(i));
     sheet.scrollTop = 0;
-    stopArt = mountArt(body);
+    stopMedia = mountMedia();
     if (!reduced()) sheet.animate([{ transform: `translateX(${d * 60}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
   }
 
@@ -100,6 +105,6 @@ export function initSheet() {
     const i = order.indexOf(e.state?.entry);
     if (i < 0) hide();
     else if (!sheet.open || closing) show(i);
-    else if (i !== current) { fill(i); stopArt = mountArt(body); }
+    else if (i !== current) { fill(i); stopMedia = mountMedia(); }
   });
 }
