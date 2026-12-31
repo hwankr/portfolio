@@ -5,13 +5,13 @@ order: 1
 date: "2026.09–현재"
 note: "SW 개발"
 result: "SW 개발"
-period: "2026.07 ~ 현재"
+period: "2026.09 ~ 현재"
 art: lecture
 facts:
   - label: "소속 연구실"
     value: "영남대학교 BWC Lab (Broadband Wireless Communication Lab.)"
   - label: "연구 기간"
-    value: "2026.07 ~ 현재"
+    value: "2026.09 ~ 현재"
 project:
   name: "강의 현지화 프로젝트"
   facts:
