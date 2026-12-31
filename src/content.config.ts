@@ -21,8 +21,8 @@ const entries = defineCollection({
     /** 상세에서 제목 아래: 파란 글씨의 결과와 기간 */
     result: z.string(),
     period: z.string(),
-    /** 발급처 공식 아이콘. 없으면 구역의 선 아이콘 */
-    issuer: z.enum(['hrdk', 'kdata', 'ncloud', 'toeic', 'topcit']).optional(),
+    /** 공식 아이콘: 소속 기관, 상장을 준 기관, 자격증 발급처. 없으면 구역의 선 아이콘 */
+    issuer: z.enum(['dip', 'hrdk', 'kdata', 'kdfs', 'kimft', 'modoo', 'ncloud', 'toeic', 'topcit', 'upstage', 'woonhae', 'yu']).optional(),
     icon: z.enum(['scholarship']).optional(),
     /** 상세 맨 위 그림 */
     art: z.enum(['lecture', 'route', 'split', 'cems', 'imask', 'dive']).optional(),

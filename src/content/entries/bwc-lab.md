@@ -6,6 +6,7 @@ date: "2026.09–현재"
 note: "SW 개발"
 result: "SW 개발"
 period: "2026.09 ~ 현재"
+issuer: yu
 art: lecture
 facts:
   - label: "소속 연구실"

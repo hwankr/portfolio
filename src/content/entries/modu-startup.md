@@ -6,6 +6,7 @@ date: "2026.10"
 note: "1라운드 합격"
 result: "1라운드 합격"
 period: "2026.10.15"
+issuer: modoo
 art: split
 facts:
   - label: "출품작"

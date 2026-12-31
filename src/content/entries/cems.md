@@ -7,6 +7,7 @@ date: "2026.05"
 note: "대상"
 result: "대상 · 영남대학교 총장상"
 period: "2026.05.20 – 2026.05.22"
+issuer: yu
 art: cems
 caption: "5월 해커톤 시연 데이터 · 건물 높이로 시간당 전력 사용량을, 색으로 진단 등급을 표시"
 facts:

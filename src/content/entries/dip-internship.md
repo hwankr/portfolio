@@ -6,6 +6,7 @@ date: "2026.07–08"
 note: "개발 · 데이터 분석"
 result: "서비스 개발 · 데이터 분석"
 period: "2026.07.13 – 2026.08.07"
+issuer: dip
 art: route
 facts:
   - label: "한 줄 요약"

@@ -6,7 +6,7 @@ date: "2026.02"
 note: "이공계열 우수 장학생"
 result: "이공계열 우수 장학생"
 period: "2026.02"
-icon: scholarship
+issuer: woonhae
 info:
   title: "선발 정보"
   rows:

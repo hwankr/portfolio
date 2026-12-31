@@ -1,9 +1,16 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import dip from '../assets/issuers/dip.png';
 import hrdk from '../assets/issuers/hrdk.png';
 import kdata from '../assets/issuers/kdata.png';
+import kdfs from '../assets/issuers/kdfs.png';
+import kimft from '../assets/issuers/kimft.png';
+import modoo from '../assets/issuers/modoo.png';
 import ncloud from '../assets/issuers/ncloud.png';
 import toeic from '../assets/issuers/toeic.png';
 import topcit from '../assets/issuers/topcit.png';
+import upstage from '../assets/issuers/upstage.png';
+import woonhae from '../assets/issuers/woonhae.png';
+import yu from '../assets/issuers/yu.png';
 
 export type Entry = CollectionEntry<'entries'>;
 export type SectionId = Entry['data']['section'];
@@ -46,7 +53,9 @@ export const columns: SectionId[][] = [['experience', 'award'], ['certificate', 
 /** 상세를 열었을 때의 탭 이름 */
 export const entryTab = (e: Entry, lang: Lang) => `${e.data.tab ?? e.data.title} | ${text[lang].person}`;
 
-export const issuers = { hrdk, kdata, ncloud, toeic, topcit };
+/** 공식 아이콘. dip 대구디지털혁신진흥원, hrdk 한국산업인력공단, kdata 한국데이터산업진흥원, kdfs 한국디지털포렌식학회,
+    kimft 한국해양수산연수원, modoo 모두의창업, ncloud 네이버 클라우드, woonhae 운해장학재단, yu 영남대학교 */
+export const issuers = { dip, hrdk, kdata, kdfs, kimft, modoo, ncloud, toeic, topcit, upstage, woonhae, yu };
 
 /** 화면 순서대로 늘어놓은 전체 항목. 상세의 이전 / 다음도 이 순서를 따른다 */
 export async function getEntries(): Promise<Entry[]> {

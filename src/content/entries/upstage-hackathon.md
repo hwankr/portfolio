@@ -6,6 +6,7 @@ date: "2026.11"
 note: "전체 우승"
 result: "전체 우승 · 지정주제 1위"
 period: "2026.11.13"
+issuer: upstage
 art: imask
 facts:
   - label: "한 줄 요약"
