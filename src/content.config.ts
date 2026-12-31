@@ -22,7 +22,7 @@ const entries = defineCollection({
     result: z.string(),
     period: z.string(),
     /** 발급처 공식 아이콘. 없으면 구역의 선 아이콘 */
-    issuer: z.enum(['hrdk', 'kdata', 'naver', 'toeic']).optional(),
+    issuer: z.enum(['hrdk', 'kdata', 'naver', 'toeic', 'topcit']).optional(),
     icon: z.enum(['scholarship']).optional(),
     /** 상세 맨 위 그림 */
     art: z.enum(['lecture', 'route', 'split', 'cems', 'imask', 'dive']).optional(),

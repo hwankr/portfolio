@@ -13,10 +13,6 @@ info:
     - label: "총점"
       value: "735점"
       strong: true
-    - label: "듣기(LC)"
-      value: "420점"
-    - label: "읽기(RC)"
-      value: "315점"
     - label: "응시일"
       value: "2025.05.31"
     - label: "유효기간"
