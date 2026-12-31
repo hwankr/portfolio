@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import hrdk from '../assets/issuers/hrdk.png';
 import kdata from '../assets/issuers/kdata.png';
-import naver from '../assets/issuers/naver.png';
+import ncloud from '../assets/issuers/ncloud.png';
 import toeic from '../assets/issuers/toeic.png';
 import topcit from '../assets/issuers/topcit.png';
 
@@ -46,7 +46,7 @@ export const columns: SectionId[][] = [['experience', 'award'], ['certificate', 
 /** 상세를 열었을 때의 탭 이름 */
 export const entryTab = (e: Entry, lang: Lang) => `${e.data.tab ?? e.data.title} | ${text[lang].person}`;
 
-export const issuers = { hrdk, kdata, naver, toeic, topcit };
+export const issuers = { hrdk, kdata, ncloud, toeic, topcit };
 
 /** 화면 순서대로 늘어놓은 전체 항목. 상세의 이전 / 다음도 이 순서를 따른다 */
 export async function getEntries(): Promise<Entry[]> {

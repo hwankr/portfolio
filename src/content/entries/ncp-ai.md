@@ -6,7 +6,7 @@ date: "2025.12"
 note: "NAVER Cloud"
 result: "취득"
 period: "2025.12"
-issuer: naver
+issuer: ncloud
 info:
   title: "기본 정보"
   rows:
