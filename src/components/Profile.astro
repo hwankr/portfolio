@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/profile.jpg';
+import { profile } from '../data/site';
+import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
+import ThemeToggle from './ThemeToggle.astro';
+---
+<header class="profile">
+  <div class="photo"><Image src={photo} alt={profile.name} width={354} quality={90} loading="eager" /></div>
+  <div class="who">
+    <p class="kicker"><span>Hi there, I’m</span></p>
+    {/* 이름은 인트로에서 날아오는 조각과 같은 조각으로 나뉘어 있다. 그래야 두 글자가 정확히 겹친다 */}
+    <h1 aria-label={profile.nameEn} data-replay><span class="name" aria-hidden="true"><span>Seung-</span><span><span>h</span><span class="tail">wan</span></span><span>&nbsp;Jeon</span><i class="name-base"></i></span></h1>
+    <p class="school"><b>{profile.name}</b>{profile.school}</p>
+    <div class="links">
+      <a class="pill" href={profile.github} target="_blank" rel="noopener"><BrandMark name="github" /><span>GitHub</span></a>
+      <a class="pill" href={profile.velog} target="_blank" rel="noopener"><BrandMark name="velog" /><span>Velog</span></a>
+      <a class="pill" href={`mailto:${profile.email}`}><Icon name="mail" stroke={1.4} /><span>{profile.email}</span></a>
+    </div>
+  </div>
+  <ThemeToggle />
+</header>

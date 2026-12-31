@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import { issuers, type Entry } from '../data/site';
+import Icon from './Icon.astro';
+interface Props { entry: Entry }
+const { id, data } = Astro.props.entry;
+---
+<li class="row" data-row={id}>
+  {data.issuer
+    ? <span class="chip chip-logo"><Image src={issuers[data.issuer]} alt="" width={132} height={132} format="png" loading="eager" /></span>
+    : <span class="chip"><Icon name={data.icon ?? data.section} size={22} stroke={1.35} /></span>}
+  <div class="row-text"><h3>{data.title}</h3><p>{data.note}</p></div>
+  <span class="row-date">{data.date}</span>
+  <span class="chevron"><Icon name="next" size={16} /></span>
+  <a class="hit" href={`/${id}/`} data-open={id} aria-label={`${data.title} 자세히 보기`}></a>
+</li>

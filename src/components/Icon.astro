@@ -1,0 +1,6 @@
+---
+import { icons } from './icons';
+interface Props { name: keyof typeof icons; size?: number; stroke?: number }
+const { name, size = 20, stroke = 1.6 } = Astro.props;
+---
+<svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width={size} height={size} fill="none" stroke="currentColor" stroke-width={stroke} stroke-linecap="round" stroke-linejoin="round"><path d={icons[name]}></path></svg>

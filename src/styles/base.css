@@ -1,0 +1,37 @@
+/* 색과 글자. 테마는 html[data-theme] 하나로 바뀐다 */
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --soft: #f5f6f8; --card: #ffffff; --panel: #ffffff;
+  --fg: #191f28; --mut: #5f6b7a; --dim: #d5dae1; --line: #e6e9ed; --btn: #edeff3; --blue: #2f6bff;
+  /* 상세 그림(canvas)에서 읽는 색 */
+  --art-blue: #2f6bff; --art-blue-1: #2458db; --art-blue-2: #1d49ba; --art-top: #ffffff; --art-side-1: #dde2e9; --art-side-2: #c9d0da; --art-shade: rgba(25, 31, 40, 0.07);
+}
+:root[data-theme='black'] {
+  color-scheme: dark;
+  --bg: #101216; --soft: #1b1e24; --card: #20232a; --panel: #1c1f26;
+  --fg: #eceef2; --mut: #a0a9b6; --dim: #444a56; --line: #2a2e36; --btn: #262a32; --blue: #6c97ff;
+  --art-blue: #4a80ff; --art-blue-1: #3165dc; --art-blue-2: #2851b4; --art-top: #e2e6ec; --art-side-1: #adb5c1; --art-side-2: #8c95a3; --art-shade: rgba(0, 0, 0, 0.28);
+}
+
+* { margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 500 17px/1.6 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  letter-spacing: -0.012em; word-break: keep-all;
+  -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+}
+ul { list-style: none; }
+button { border: 0; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
+.icon { display: block; flex: none; }
+::selection { background: #cfe0ff; color: #191f28; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
+
+.pill { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px 0 14px; border-radius: 22px; background: var(--btn); color: var(--fg); font-size: 16px; line-height: 1; font-weight: 620; text-decoration: none; transition: background-color 0.2s; }
+.pill:hover { background: var(--dim); }
+.pill:focus-visible { border-radius: 22px; }
+.theme-toggle { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 22px; background: transparent; color: var(--mut); transition: color 0.2s, background-color 0.2s; }
+.theme-toggle:hover { color: var(--fg); background: var(--btn); }
+
+@media (max-width: 760px) {
+  .pill { font-size: 15px; }
+}

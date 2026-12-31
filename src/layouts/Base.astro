@@ -1,0 +1,43 @@
+---
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/stix-two-text/latin-400.css';
+import '@fontsource/stix-two-text/latin-400-italic.css';
+import '../styles/base.css';
+import '../styles/detail.css';
+interface Props { title: string; description: string; intro?: boolean }
+const { title, description, intro = false } = Astro.props;
+---
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // 첫 그림이 나오기 전에 정한다: 저장해 둔 테마
+      try { if (localStorage.getItem('theme') === 'black') document.documentElement.dataset.theme = 'black'; } catch {}
+    </script>
+    {intro && (
+      <script is:inline>
+        // 인트로는 한 탭에서 처음 열 때만. 스크립트를 못 불러오면 화면을 가린 채로 두지 않고 걷는다.
+        (() => {
+          const root = document.documentElement;
+          let seen = false;
+          try { seen = sessionStorage.getItem('intro') === 'seen'; } catch {}
+          if (seen) return;
+          root.dataset.intro = 'wait';
+          setTimeout(() => { if (root.dataset.intro === 'wait') delete root.dataset.intro; }, 5000);
+        })();
+      </script>
+    )}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,26 @@
+/* 항목 하나의 단독 페이지. 창과 같은 폭과 같은 내용 */
+.page { width: min(880px, calc(100% - 32px)); margin: 0 auto; padding-bottom: 96px; }
+.page-bar { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+.home-link { display: flex; align-items: center; gap: 6px; height: 44px; margin-left: -8px; padding: 0 14px 0 8px; border-radius: 22px; color: var(--fg); font-size: 17px; font-weight: 700; text-decoration: none; transition: background-color 0.2s; }
+.home-link:hover { background: var(--btn); }
+.page .art { border-radius: 28px; }
+.page .bare .detail-title { padding-top: 24px; }
+.page .detail-logo { margin-top: 24px; }
+.page .short { max-width: 600px; margin: 0 auto; }
+.page-steps { display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid var(--line); }
+.page-steps a { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 10px 12px; border-radius: 14px; color: var(--mut); font-size: 16px; line-height: 1.4; font-weight: 620; text-decoration: none; transition: color 0.2s, background-color 0.2s; }
+.page-steps a:hover { color: var(--fg); background: var(--btn); }
+.page-steps a:last-child { text-align: right; }
+.missing { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; min-height: 100vh; padding: 0 16px; text-align: center; }
+.missing h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.3; font-weight: 760; letter-spacing: -0.034em; }
+.missing .pill { padding: 0 18px; }
+
+@media (max-width: 760px) {
+  .page { width: calc(100% - 16px); }
+  .page-bar { padding: 12px 8px; }
+  .page .art { border-radius: 24px; }
+  .page-steps { flex-direction: column; gap: 4px; margin: 0 8px; }
+  .page-steps a:last-child { justify-content: flex-end; }
+}
+/* 창의 버튼이 없으니 그림을 가운데 둔다 */
+.page .screen { top: 50%; }

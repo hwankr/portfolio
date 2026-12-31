@@ -1,0 +1,4 @@
+---
+interface Props { rows: { label: string; value: string; strong: boolean }[] }
+---
+<dl>{Astro.props.rows.map((r) => <><dt>{r.label}</dt><dd>{r.strong ? <strong>{r.value}</strong> : r.value}</dd></>)}</dl>
