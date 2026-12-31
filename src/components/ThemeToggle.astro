@@ -1,3 +1,6 @@
-<button type="button" class="theme-toggle" data-theme-toggle aria-label="블랙과 화이트 바꾸기">
+---
+interface Props { label: string }
+---
+<button type="button" class="theme-toggle" data-theme-toggle aria-label={Astro.props.label}>
   <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="17" height="17"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.6a6.4 6.4 0 0 1 0 12.8Z" fill="currentColor"></path></svg>
 </button>

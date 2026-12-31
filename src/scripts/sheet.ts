@@ -19,7 +19,7 @@ export function initSheet() {
     const stops = [mountArt(body), mountLoops(body)];
     return () => stops.forEach((stop) => stop());
   }
-  const urlOf = (i: number) => `/${order[i]}/`;
+  const urlOf = (i: number) => `${sheet.dataset.home}${order[i]}/`;
 
   function fill(i: number) {
     stopMedia();
@@ -29,7 +29,7 @@ export function initSheet() {
     body.replaceChildren(content);
     sheet.toggleAttribute('data-short', t.dataset.short !== undefined);
     sheet.setAttribute('aria-label', t.dataset.title!);
-    document.title = `${t.dataset.title} | ${homeTitle}`;
+    document.title = t.dataset.tab!;
     current = i;
   }
 

@@ -1,5 +1,6 @@
 ---
 title: "SW-HUSS-COSS 공동 AI 융합 해커톤 대회"
+tab: "CEMS"
 section: award
 order: 5
 date: "2026.05"

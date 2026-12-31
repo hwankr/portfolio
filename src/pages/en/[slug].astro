@@ -1,0 +1,7 @@
+---
+import EntryPage from '../../components/EntryPage.astro';
+import { entryPaths, type Entry } from '../../data/site';
+export const getStaticPaths = entryPaths;
+interface Props { entry: Entry; prev: Entry; next: Entry }
+---
+<EntryPage {...Astro.props} lang="en" />

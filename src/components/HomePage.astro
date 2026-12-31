@@ -1,0 +1,50 @@
+---
+import '../styles/home.css';
+import '../styles/intro.css';
+import Base from '../layouts/Base.astro';
+import EntryDetail from './EntryDetail.astro';
+import EntryRow from './EntryRow.astro';
+import Icon from './Icon.astro';
+import Intro from './Intro.astro';
+import Profile from './Profile.astro';
+import { columns, entryTab, getEntries, isShort, text, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = text[lang];
+const entries = await getEntries();
+---
+<Base title={t.tab} description={`${t.person}, ${t.school}`} lang={lang} path="" intro>
+  <Profile lang={lang} />
+  <main class="columns">
+    {columns.map((sections) => (
+      <div class="column">
+        {sections.map((id) => {
+          const list = entries.filter((e) => e.data.section === id);
+          return (
+            <section class="group" data-section={id} aria-label={t.sections[id]}>
+              <h2>{t.sections[id]}<span>{list.length}</span></h2>
+              <ul class="list">{list.map((entry) => <EntryRow entry={entry} lang={lang} />)}</ul>
+            </section>
+          );
+        })}
+      </div>
+    ))}
+  </main>
+
+  <dialog class="sheet" data-sheet data-home={t.home}>
+    <div class="sheet-bar">
+      <button type="button" class="round" aria-label={t.prev} data-step="-1"><Icon name="prev" size={18} stroke={1.8} /></button>
+      <button type="button" class="round" aria-label={t.next} data-step="1"><Icon name="next" size={18} stroke={1.8} /></button>
+      <button type="button" class="round" aria-label={t.close} data-close><Icon name="close" size={18} stroke={1.8} /></button>
+    </div>
+    <div data-sheet-body></div>
+  </dialog>
+  {entries.map((entry) => (
+    <template data-detail={entry.id} data-title={entry.data.title} data-tab={entryTab(entry, lang)} data-short={isShort(entry) ? '' : undefined}><EntryDetail entry={entry} heading="h2" /></template>
+  ))}
+  <Intro />
+</Base>
+
+<script>
+  import '../scripts/home';
+</script>

@@ -13,6 +13,8 @@
 .page-steps a:last-child { text-align: right; }
 .missing { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; min-height: 100vh; padding: 0 16px; text-align: center; }
 .missing h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.3; font-weight: 760; letter-spacing: -0.034em; }
+.missing p { margin-top: 6px; color: var(--mut); }
+.missing-links { display: flex; gap: 10px; }
 .missing .pill { padding: 0 18px; }
 
 @media (max-width: 760px) {

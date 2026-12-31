@@ -40,7 +40,7 @@ export function initIntro() {
     bg: $('.intro-bg'), ring: $('.intro-ring circle'), load: $('.intro-load'), num: $('.intro-num'), hi: $('.intro-hi'),
     lead: $('.i-lead'), name: $('.i-name'), seung: $('.i-seung'), hwan: $('.i-hwan'), h: $('.i-h'), cap: $('.i-cap'), low: $('.i-low'), wan: $('.i-wan'),
     jeon: $('.i-jeon'), base: $('.i-base'), dot: $('.i-dot'), caret: $('.i-caret'), ghost: $('.i-ghost'),
-    kicker: $('.kicker span'), title: $('.who .name'), titleBase: $('.name-base'), photo: $('.photo'), toggle: $('.profile .theme-toggle'), columns: $('.columns'),
+    kicker: $('.kicker span'), title: $('.who .name'), titleBase: $('.name-base'), photo: $('.photo'), toggle: $('.profile .tools'), columns: $('.columns'),
   };
   const seungText = el.seung.firstElementChild as HTMLElement;
   const jeonText = el.jeon.firstElementChild as HTMLElement;

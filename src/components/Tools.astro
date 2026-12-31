@@ -1,0 +1,13 @@
+---
+// 오른쪽 위의 언어와 테마 버튼
+import { text, type Lang } from '../data/site';
+import ThemeToggle from './ThemeToggle.astro';
+/** path: 언어 주소를 뺀 나머지. 첫 화면은 빈칸, 항목은 'cems/' */
+interface Props { lang: Lang; path?: string }
+const { lang, path = '' } = Astro.props;
+const other: Lang = lang === 'ko' ? 'en' : 'ko';
+---
+<div class="tools">
+  <a class="lang-toggle" href={text[other].home + path} lang={other} hreflang={other}>{other === 'en' ? 'English' : '한국어'}</a>
+  <ThemeToggle label={text[lang].theme} />
+</div>

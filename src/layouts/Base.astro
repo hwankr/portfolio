@@ -5,11 +5,14 @@ import '@fontsource/stix-two-text/latin-400.css';
 import '@fontsource/stix-two-text/latin-400-italic.css';
 import '../styles/base.css';
 import '../styles/detail.css';
-interface Props { title: string; description: string; intro?: boolean }
-const { title, description, intro = false } = Astro.props;
+import { text, type Lang } from '../data/site';
+/** path: 언어 주소를 뺀 나머지. 두 언어에 같은 페이지가 있을 때만 넣는다 */
+interface Props { title: string; description: string; lang?: Lang; path?: string; intro?: boolean }
+const { title, description, lang = 'ko', path, intro = false } = Astro.props;
+const site = Astro.site;
 ---
 <!doctype html>
-<html lang="ko" data-theme="light">
+<html lang={lang} data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -18,6 +21,9 @@ const { title, description, intro = false } = Astro.props;
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'ko' ? 'ko_KR' : 'en_US'} />
+    {/* 검색 엔진용 언어 짝. 전체 주소가 필요해서 astro.config 의 site 를 정한 뒤부터 나온다 */}
+    {site && path !== undefined && (['ko', 'en'] as const).map((l) => <link rel="alternate" hreflang={l} href={new URL(text[l].home + path, site).href} />)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
       // 첫 그림이 나오기 전에 정한다: 저장해 둔 테마

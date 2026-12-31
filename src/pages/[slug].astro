@@ -1,37 +1,7 @@
 ---
-import '../styles/page.css';
-import Base from '../layouts/Base.astro';
-import EntryDetail from '../components/EntryDetail.astro';
-import Icon from '../components/Icon.astro';
-import ThemeToggle from '../components/ThemeToggle.astro';
-import { getEntries, profile, siteTitle, type Entry } from '../data/site';
-
-export async function getStaticPaths() {
-  const all = await getEntries();
-  return all.map((entry, i) => ({
-    params: { slug: entry.id },
-    props: { entry, prev: all[(i - 1 + all.length) % all.length], next: all[(i + 1) % all.length] },
-  }));
-}
+import EntryPage from '../components/EntryPage.astro';
+import { entryPaths, type Entry } from '../data/site';
+export const getStaticPaths = entryPaths;
 interface Props { entry: Entry; prev: Entry; next: Entry }
-const { entry, prev, next } = Astro.props;
-const d = entry.data;
-const summary = [...d.facts, ...(d.project?.facts ?? [])].find((f) => f.label === '한 줄 요약')?.value;
 ---
-<Base title={`${d.title} | ${siteTitle}`} description={summary ?? `${d.title}, ${d.result}`}>
-  <div class="page">
-    <nav class="page-bar" aria-label="페이지 이동">
-      <a class="home-link" href="/"><Icon name="prev" size={18} stroke={1.8} /><span>{profile.name}</span></a>
-      <ThemeToggle />
-    </nav>
-    <main><EntryDetail entry={entry} /></main>
-    <nav class="page-steps" aria-label="다른 항목">
-      <a href={`/${prev.id}/`}><Icon name="prev" size={16} /><span>{prev.data.title}</span></a>
-      <a href={`/${next.id}/`}><span>{next.data.title}</span><Icon name="next" size={16} /></a>
-    </nav>
-  </div>
-</Base>
-
-<script>
-  import '../scripts/page';
-</script>
+<EntryPage {...Astro.props} lang="ko" />

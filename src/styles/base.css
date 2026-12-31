@@ -29,6 +29,10 @@ button { border: 0; font: inherit; letter-spacing: inherit; color: inherit; curs
 .pill { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px 0 14px; border-radius: 22px; background: var(--btn); color: var(--fg); font-size: 16px; line-height: 1; font-weight: 620; text-decoration: none; transition: background-color 0.2s; }
 .pill:hover { background: var(--dim); }
 .pill:focus-visible { border-radius: 22px; }
+.tools { display: flex; align-items: center; gap: 2px; }
+.lang-toggle { display: flex; align-items: center; height: 44px; padding: 0 14px; border-radius: 22px; color: var(--mut); font-size: 15px; font-weight: 620; text-decoration: none; transition: color 0.2s, background-color 0.2s; }
+.lang-toggle:hover { color: var(--fg); background: var(--btn); }
+.lang-toggle:focus-visible { border-radius: 22px; }
 .theme-toggle { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 22px; background: transparent; color: var(--mut); transition: color 0.2s, background-color 0.2s; }
 .theme-toggle:hover { color: var(--fg); background: var(--btn); }
 

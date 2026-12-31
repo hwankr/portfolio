@@ -1,16 +1,17 @@
 ---
 import { Image } from 'astro:assets';
-import { issuers, type Entry } from '../data/site';
+import { issuers, text, type Entry, type Lang } from '../data/site';
 import Icon from './Icon.astro';
-interface Props { entry: Entry }
-const { id, data } = Astro.props.entry;
+interface Props { entry: Entry; lang: Lang }
+const { entry: { id, data }, lang } = Astro.props;
+const t = text[lang];
 ---
 <li class="row" data-row={id}>
   {data.issuer
     ? <span class="chip chip-logo"><Image src={issuers[data.issuer]} alt="" width={132} height={132} format="png" loading="eager" /></span>
     : <span class="chip"><Icon name={data.icon ?? data.section} size={22} stroke={1.35} /></span>}
-  <div class="row-text"><h3>{data.title}</h3><p>{data.note}</p></div>
+  <div class="row-text" lang="ko"><h3>{data.title}</h3><p>{data.note}</p></div>
   <span class="row-date">{data.date}</span>
   <span class="chevron"><Icon name="next" size={16} /></span>
-  <a class="hit" href={`/${id}/`} data-open={id} aria-label={`${data.title} 자세히 보기`}></a>
+  <a class="hit" href={`${t.home}${id}/`} data-open={id} aria-label={lang === 'ko' ? `${data.title} ${t.open}` : `${t.open}: ${data.title}`}></a>
 </li>

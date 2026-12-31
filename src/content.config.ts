@@ -9,6 +9,8 @@ const entries = defineCollection({
   schema: z.object({
     /** 목록과 상세의 제목 */
     title: z.string(),
+    /** 브라우저 탭에 쓰는 짧은 이름. 없으면 title */
+    tab: z.string().optional(),
     section: z.enum(['experience', 'award', 'certificate', 'language']),
     /** 구역 안에서 놓이는 순서 */
     order: z.number(),

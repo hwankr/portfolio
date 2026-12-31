@@ -14,7 +14,7 @@ body { padding-bottom: 120px; }
 .school { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 14px; font-size: clamp(16px, 1.3vw, 21px); line-height: 1.5; color: var(--mut); letter-spacing: -0.02em; }
 .school b { font-weight: 700; color: var(--fg); }
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.profile .theme-toggle { position: absolute; right: 0; top: 28px; }
+.profile .tools { position: absolute; right: 0; top: 28px; }
 
 /* 목록 */
 .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; align-items: start; }
@@ -53,7 +53,7 @@ body { padding-bottom: 120px; }
   .who h1 { font-size: clamp(30px, 9.6vw, 44px); }
   .kicker { font-size: 12px; }
   .school { flex-direction: column; gap: 2px; }
-  .profile .theme-toggle { top: 20px; }
+  .profile .tools { top: 20px; }
   .columns { grid-template-columns: minmax(0, 1fr); gap: 26px 0; }
   .column { gap: 26px; }
   .list { border-radius: 20px; }
